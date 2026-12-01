@@ -1,34 +1,51 @@
 /**
- * Placeholder product model for Drop clothing.
- * Extend with catalogue, variants, and inventory later.
+ * Catalogue helpers. Seed data lives in `src/data/products.ts` — edit that file
+ * to change categories/products without touching pages.
  */
 
-export type ProductSize = "XS" | "S" | "M" | "L" | "XL" | "XXL";
+import {
+  CATEGORIES,
+  PRODUCTS,
+  type Category,
+  type Product,
+  type ProductSize,
+} from "@/data/products";
 
-export type Product = {
-  id: string;
-  name: string;
-  slug: string;
-  description: string;
-  /** Price in the smallest currency unit (e.g. cents). */
-  priceCents: number;
-  currency: "USD" | "EUR" | "TRY";
-  imageUrl: string | null;
-  sizes: ProductSize[];
-  /** Soft-deleted / unavailable products stay in the type for later catalogue work. */
-  available: boolean;
-};
+export type { Category, Product, ProductSize };
+export { CATEGORIES, PRODUCTS };
 
-/** Empty seed — real catalogue comes after the design pass. */
-export const PRODUCTS: Product[] = [];
-
-export function formatPrice(product: Product, locale = "en"): string {
+export function formatPrice(product: Product, locale = "tr-TR"): string {
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: product.currency,
   }).format(product.priceCents / 100);
 }
 
+export function getCategoryById(id: string): Category | undefined {
+  return CATEGORIES.find((c) => c.id === id);
+}
+
+export function getCategoryBySlug(slug: string): Category | undefined {
+  return CATEGORIES.find((c) => c.slug === slug);
+}
+
 export function getProductBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
+}
+
+export function getProductById(id: string): Product | undefined {
+  return PRODUCTS.find((p) => p.id === id);
+}
+
+export function listAvailableProducts(categorySlug?: string | null): Product[] {
+  const category = categorySlug ? getCategoryBySlug(categorySlug) : undefined;
+  return PRODUCTS.filter((p) => {
+    if (!p.available) return false;
+    if (category && p.categoryId !== category.id) return false;
+    return true;
+  });
+}
+
+export function listProductSlugs(): string[] {
+  return PRODUCTS.filter((p) => p.available).map((p) => p.slug);
 }

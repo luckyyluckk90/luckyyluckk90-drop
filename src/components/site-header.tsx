@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { isAuthenticated } from "@/lib/auth";
+import { getCartCount } from "@/lib/cart";
 
 export async function SiteHeader() {
-  const signedIn = await isAuthenticated();
+  const [signedIn, cartCount] = await Promise.all([
+    isAuthenticated(),
+    getCartCount(),
+  ]);
 
   return (
     <header className="site-header">
@@ -11,10 +15,14 @@ export async function SiteHeader() {
           Drop
         </Link>
         <nav className="site-nav" aria-label="Primary">
+          <Link href="/catalogue">Katalog</Link>
+          <Link href="/cart">
+            Sepet{cartCount > 0 ? ` (${cartCount})` : ""}
+          </Link>
           {signedIn ? (
-            <Link href="/account">Account</Link>
+            <Link href="/account">Hesap</Link>
           ) : (
-            <Link href="/login">Log in</Link>
+            <Link href="/login">Giriş</Link>
           )}
         </nav>
       </div>

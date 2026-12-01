@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     default: "Drop",
     template: "%s · Drop",
   },
-  description: "Drop — clothing storefront (foundation)",
+  description: "Drop — giyim mağazası",
 };
 
 export default function RootLayout({
