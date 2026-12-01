@@ -1,0 +1,103 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  clearCartAction,
+  removeCartLineAction,
+  updateCartLineAction,
+} from "@/app/actions/cart";
+import { getCartView } from "@/lib/cart";
+import { formatPrice } from "@/lib/product";
+
+export const metadata: Metadata = {
+  title: "Sepet",
+  description: "Drop sepeti — ödeme henüz yok, sadece sepet taslağı.",
+};
+
+export default async function CartPage() {
+  const cart = await getCartView();
+
+  return (
+    <section className="cart" aria-labelledby="cart-title">
+      <header className="cart__header">
+        <h1 id="cart-title">Sepet</h1>
+        <p className="cart__lead">
+          Basit sepet taslağı — ödeme ve kargo sonraki aşamada.
+        </p>
+      </header>
+
+      {cart.lines.length === 0 ? (
+        <div className="cart__empty">
+          <p>Sepetiniz boş.</p>
+          <Link href="/catalogue" className="btn btn--primary">
+            Kataloğa dön
+          </Link>
+        </div>
+      ) : (
+        <>
+          <ul className="cart-list">
+            {cart.lines.map((line) => (
+              <li
+                key={`${line.productId}-${line.size}`}
+                className="cart-list__item"
+              >
+                <div className="cart-list__main">
+                  <Link href={`/catalogue/${line.product.slug}`}>
+                    {line.product.name}
+                  </Link>
+                  <p className="cart-list__meta">
+                    Beden {line.size} · {formatPrice(line.product)}
+                  </p>
+                </div>
+
+                <form action={updateCartLineAction} className="cart-list__qty">
+                  <input type="hidden" name="productId" value={line.productId} />
+                  <input type="hidden" name="size" value={line.size} />
+                  <label>
+                    <span className="visually-hidden">Adet</span>
+                    <input
+                      type="number"
+                      name="quantity"
+                      min={1}
+                      max={10}
+                      defaultValue={line.quantity}
+                    />
+                  </label>
+                  <button type="submit" className="btn btn--ghost btn--sm">
+                    Güncelle
+                  </button>
+                </form>
+
+                <p className="cart-list__total">{line.lineTotalLabel}</p>
+
+                <form action={removeCartLineAction}>
+                  <input type="hidden" name="productId" value={line.productId} />
+                  <input type="hidden" name="size" value={line.size} />
+                  <button type="submit" className="btn btn--ghost btn--sm">
+                    Kaldır
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
+
+          <div className="cart__summary">
+            <p>
+              Ara toplam: <strong>{cart.totalLabel}</strong>
+            </p>
+            <p className="cart__note">Ödeme yakında.</p>
+            <div className="cart__actions">
+              <Link href="/catalogue" className="btn btn--ghost">
+                Alışverişe devam
+              </Link>
+              <form action={clearCartAction}>
+                <button type="submit" className="btn btn--ghost">
+                  Sepeti temizle
+                </button>
+              </form>
+            </div>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}

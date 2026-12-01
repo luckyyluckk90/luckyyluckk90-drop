@@ -4,7 +4,7 @@ export function SiteFooter() {
       <div className="site-footer__inner">
         <p className="site-footer__brand">Drop</p>
         <p className="site-footer__meta">
-          Clothing storefront foundation · © 2026
+          Giyim mağazası · © 2026
         </p>
       </div>
     </footer>
