@@ -1,133 +1,199 @@
 /**
  * Drop catalogue — EDIT THIS FILE to change categories & products.
- *
- * How to update (no page edits needed):
- * 1. Add / rename / remove entries in CATEGORIES.
- * 2. Add products in PRODUCTS with a matching `categoryId`.
- * 3. Tomorrow's mix (e.g. sweater / t-shirt / polar) is just new CATEGORIES rows.
- *
- * Seed (today): polar, kazak, t-shirt.
  */
 
 export type ProductSize = "XS" | "S" | "M" | "L" | "XL" | "XXL";
 
 export type Category = {
-  /** Stable key products reference via `categoryId`. */
   id: string;
-  /** UI label (Turkish ok). */
   name: string;
-  /** URL / filter slug. */
   slug: string;
 };
 
 export type Product = {
   id: string;
-  /** Must match a `Category.id` below. */
   categoryId: string;
   name: string;
   slug: string;
   description: string;
-  /** Price in the smallest currency unit (e.g. kuruş / cents). */
   priceCents: number;
+  compareAtCents?: number | null;
   currency: "USD" | "EUR" | "TRY";
-  /** Null → UI shows a neutral image placeholder. */
   imageUrl: string | null;
+  imageBackUrl?: string | null;
+  accentColor: string;
+  modelUrl?: string | null;
   sizes: ProductSize[];
   available: boolean;
+  featured?: boolean;
+  /** Optional override; otherwise discount % is shown when compareAt set. */
+  badge?: string | null;
 };
 
-/** Categories — swap or extend freely. */
 export const CATEGORIES: Category[] = [
-  { id: "polar", name: "Polar", slug: "polar" },
-  { id: "kazak", name: "Kazak", slug: "kazak" },
-  { id: "t-shirt", name: "T-shirt", slug: "t-shirt" },
+  { id: "forma", name: "Forma", slug: "forma" },
+  { id: "sweatshirt", name: "Sweatshirt", slug: "sweatshirt" },
 ];
 
-/** Products — append more rows anytime. */
+const SIZES: ProductSize[] = ["S", "M", "L", "XL", "XXL"];
+
 export const PRODUCTS: Product[] = [
   {
-    id: "polar-classic-navy",
-    categoryId: "polar",
-    name: "Klasik Polar",
-    slug: "klasik-polar",
-    description:
-      "Yumuşak dokulu günlük polar. Soğuk havada katman olarak ideal.",
-    priceCents: 129900,
+    id: "forma-bursaspor-cream",
+    categoryId: "forma",
+    name: "Bursaspor Vizyon Forma",
+    slug: "bursaspor-vizyon-forma",
+    description: "Krem damask desenli iç saha formu. Hafif kumaş, resmi kulüp çizgisi.",
+    priceCents: 249900,
+    compareAtCents: 329900,
     currency: "TRY",
-    imageUrl: null,
-    sizes: ["S", "M", "L", "XL"],
+    imageUrl: "/products/jerseys/cream-front.webp",
+    imageBackUrl: "/products/jerseys/cream-back.webp",
+    accentColor: "#2f3a28",
+    sizes: SIZES,
     available: true,
+    featured: true,
+    badge: "Yeni",
   },
   {
-    id: "polar-zip-grey",
-    categoryId: "polar",
-    name: "Fermuarlı Polar",
-    slug: "fermuarli-polar",
-    description: "Yarım fermuarlı polar. Hafif ve nefes alan yapı.",
-    priceCents: 149900,
+    id: "forma-bursaspor-blue",
+    categoryId: "forma",
+    name: "Bursaspor Mavi Forma",
+    slug: "bursaspor-mavi-forma",
+    description: "Mavi motifli deplasman formu. Maç ve sokak için net siluet.",
+    priceCents: 249900,
+    compareAtCents: 319900,
     currency: "TRY",
-    imageUrl: null,
-    sizes: ["S", "M", "L", "XL", "XXL"],
+    imageUrl: "/products/jerseys/blue-front.webp",
+    imageBackUrl: "/products/jerseys/blue-back.webp",
+    accentColor: "#0a3d66",
+    sizes: SIZES,
     available: true,
+    featured: true,
   },
   {
-    id: "kazak-crew-cream",
-    categoryId: "kazak",
-    name: "Crew Kazak",
-    slug: "crew-kazak",
-    description: "Yuvarlak yaka örme kazak. Rahat kesim, nötr renk.",
-    priceCents: 99900,
+    id: "forma-bursaspor-black",
+    categoryId: "forma",
+    name: "Bursaspor Siyah Polo",
+    slug: "bursaspor-siyah-polo",
+    description: "Siyah uzun kollu polo. Günlük kullanım için sade, sert duruş.",
+    priceCents: 269900,
+    compareAtCents: 349900,
     currency: "TRY",
-    imageUrl: null,
-    sizes: ["XS", "S", "M", "L", "XL"],
+    imageUrl: "/products/jerseys/black-front.webp",
+    imageBackUrl: "/products/jerseys/black-back.webp",
+    accentColor: "#111111",
+    sizes: SIZES,
     available: true,
+    featured: true,
   },
   {
-    id: "kazak-rollneck",
-    categoryId: "kazak",
-    name: "Balıkçı Yaka Kazak",
-    slug: "balikci-yaka-kazak",
-    description: "Kalın örgü balıkçı yaka. Kış katmanlarının temeli.",
-    priceCents: 119900,
+    id: "forma-bursaspor-cream-alt",
+    categoryId: "forma",
+    name: "Bursaspor Vizyon Away",
+    slug: "bursaspor-vizyon-away",
+    description: "Vizyon serisinin alternatif kesimi. Aynı desen, daha sade yaka.",
+    priceCents: 239900,
+    compareAtCents: 309900,
     currency: "TRY",
-    imageUrl: null,
-    sizes: ["S", "M", "L", "XL"],
+    imageUrl: "/products/jerseys/cream-front.webp",
+    imageBackUrl: "/products/jerseys/cream-back.webp",
+    accentColor: "#3a4034",
+    sizes: SIZES,
     available: true,
+    featured: true,
   },
   {
-    id: "tee-essential-black",
-    categoryId: "t-shirt",
-    name: "Essential T-shirt",
-    slug: "essential-t-shirt",
-    description: "Pamuklu günlük t-shirt. Temel gardırop parçası.",
-    priceCents: 44900,
+    id: "forma-bursaspor-blue-alt",
+    categoryId: "forma",
+    name: "Bursaspor Mavi Away",
+    slug: "bursaspor-mavi-away",
+    description: "Deplasman formunun arka vurgulu versiyonu. Rahat kalıp.",
+    priceCents: 239900,
+    compareAtCents: 299900,
     currency: "TRY",
-    imageUrl: null,
-    sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+    imageUrl: "/products/jerseys/blue-front.webp",
+    imageBackUrl: "/products/jerseys/blue-back.webp",
+    accentColor: "#0c4a78",
+    sizes: SIZES,
     available: true,
+    featured: false,
   },
   {
-    id: "tee-heavyweight",
-    categoryId: "t-shirt",
-    name: "Heavyweight T-shirt",
-    slug: "heavyweight-t-shirt",
-    description: "Kalın pamuk kumaş, düşen omuz kesimi.",
-    priceCents: 59900,
+    id: "sweat-wolf-headphones",
+    categoryId: "sweatshirt",
+    name: "Wolf Headphones Hoodie",
+    slug: "wolf-headphones-hoodie",
+    description: "Oversize kapüşonlu sweat. Kulaklıklı kurt baskısı, yumuşak iç yüzey.",
+    priceCents: 189900,
+    compareAtCents: 249900,
     currency: "TRY",
-    imageUrl: null,
-    sizes: ["S", "M", "L", "XL"],
+    imageUrl: "/products/hoodies/wolf-headphones.jpg",
+    accentColor: "#1c1c1c",
+    sizes: SIZES,
     available: true,
+    featured: true,
+    badge: "Yeni",
   },
   {
-    id: "tee-longsleeve",
-    categoryId: "t-shirt",
-    name: "Uzun Kollu T-shirt",
-    slug: "uzun-kollu-t-shirt",
-    description: "Mevsim geçişleri için uzun kollu pamuklu t-shirt.",
-    priceCents: 54900,
+    id: "sweat-wolf-ice",
+    categoryId: "sweatshirt",
+    name: "Wolf Ice Hoodie",
+    slug: "wolf-ice-hoodie",
+    description: "Soğuk tonlu grafik hoodie. Kalın kumaş, günlük sokak kesimi.",
+    priceCents: 189900,
+    compareAtCents: 239900,
     currency: "TRY",
-    imageUrl: null,
-    sizes: ["S", "M", "L", "XL"],
+    imageUrl: "/products/hoodies/wolf-ice.jpg",
+    accentColor: "#3d4f5c",
+    sizes: SIZES,
     available: true,
+    featured: true,
+  },
+  {
+    id: "sweat-wolf-cosmos",
+    categoryId: "sweatshirt",
+    name: "Wolf Cosmos Hoodie",
+    slug: "wolf-cosmos-hoodie",
+    description: "Kozmik baskılı kapüşonlu. Orta kalınlık, dört mevsim kullanım.",
+    priceCents: 179900,
+    compareAtCents: 229900,
+    currency: "TRY",
+    imageUrl: "/products/hoodies/wolf-cosmos.jpg",
+    accentColor: "#2a2540",
+    sizes: SIZES,
+    available: true,
+    featured: true,
+  },
+  {
+    id: "sweat-wolf-yin-yang",
+    categoryId: "sweatshirt",
+    name: "Wolf Yin Yang Hoodie",
+    slug: "wolf-yin-yang-hoodie",
+    description: "Yin-yang kurt baskılı sweat. Kontrast grafik, rahat kalıp.",
+    priceCents: 179900,
+    compareAtCents: 229900,
+    currency: "TRY",
+    imageUrl: "/products/hoodies/wolf-yin-yang.jpg",
+    accentColor: "#222222",
+    sizes: SIZES,
+    available: true,
+    featured: true,
+  },
+  {
+    id: "forma-bursaspor-black-alt",
+    categoryId: "forma",
+    name: "Bursaspor Siyah Away",
+    slug: "bursaspor-siyah-away",
+    description: "Siyah polo serisinin arka detaylı hali. Antrenman ve şehir için.",
+    priceCents: 259900,
+    compareAtCents: 329900,
+    currency: "TRY",
+    imageUrl: "/products/jerseys/black-front.webp",
+    imageBackUrl: "/products/jerseys/black-back.webp",
+    accentColor: "#1a1a1a",
+    sizes: SIZES,
+    available: true,
+    featured: false,
   },
 ];

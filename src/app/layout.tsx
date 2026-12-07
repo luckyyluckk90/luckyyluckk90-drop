@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { Manrope, Syne } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-const sans = DM_Sans({
+const sans = Manrope({
   variable: "--font-drop-sans",
   subsets: ["latin"],
 });
 
-const display = Instrument_Serif({
+const display = Syne({
   variable: "--font-drop-display",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     default: "Drop",
     template: "%s · Drop",
   },
-  description: "Drop — giyim mağazası",
+  description: "Drop — forma ve giyim mağazası",
 };
 
 export default function RootLayout({
@@ -29,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+    <html lang="tr" className={`${sans.variable} ${display.variable}`}>
       <body>
         <div className="shell">
           <SiteHeader />

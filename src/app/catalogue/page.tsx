@@ -8,7 +8,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Katalog",
-  description: "Drop giyim kataloğu — polar, kazak, t-shirt ve daha fazlası.",
+  description: "Drop ürün kataloğu — forma ve giyim.",
 };
 
 type Props = {
@@ -19,17 +19,17 @@ export default async function CataloguePage({ searchParams }: Props) {
   const { kategori } = await searchParams;
   const categorySlug = kategori?.trim() || null;
   const category = categorySlug ? getCategoryBySlug(categorySlug) : undefined;
-  const products = listAvailableProducts(category ? category.slug : null);
+  const products = listAvailableProducts(category?.slug ?? null);
 
   return (
     <section className="catalogue" aria-labelledby="catalogue-title">
       <header className="catalogue__header">
-        <h1 id="catalogue-title">Katalog</h1>
-        <p className="catalogue__lead">
-          {category
-            ? `${category.name} ürünleri. Kategoriler tek veri dosyasından yönetilir.`
-            : "Giyim ürünleri — polar, kazak, t-shirt. Yeni kategori eklemek için veri dosyasını düzenlemeniz yeterli."}
-        </p>
+        <div>
+          <h1 id="catalogue-title">{category ? category.name : "Katalog"}</h1>
+          <p className="catalogue__lead">
+            {products.length} ürün · stokta, hemen sepete
+          </p>
+        </div>
       </header>
 
       <CategoryNav activeSlug={category?.slug ?? null} />
@@ -37,13 +37,11 @@ export default async function CataloguePage({ searchParams }: Props) {
       {products.length === 0 ? (
         <p className="catalogue__empty">Bu kategoride ürün yok.</p>
       ) : (
-        <ul className="product-grid">
+        <div className="product-grid">
           {products.map((product) => (
-            <li key={product.id}>
-              <ProductCard product={product} />
-            </li>
+            <ProductCard key={product.id} product={product} />
           ))}
-        </ul>
+        </div>
       )}
     </section>
   );

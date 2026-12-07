@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCartForm } from "@/components/add-to-cart-form";
+import { ProductGallery } from "@/components/product-gallery";
 import {
+  formatMoney,
   formatPrice,
   getCategoryById,
+  getDiscountPercent,
   getProductBySlug,
   listProductSlugs,
 } from "@/lib/product";
@@ -33,6 +36,7 @@ export default async function ProductDetailPage({ params }: Props) {
   if (!product || !product.available) notFound();
 
   const category = getCategoryById(product.categoryId);
+  const discount = getDiscountPercent(product);
 
   return (
     <section className="product-detail" aria-labelledby="product-title">
@@ -49,24 +53,29 @@ export default async function ProductDetailPage({ params }: Props) {
       </p>
 
       <div className="product-detail__layout">
-        <div className="product-media product-media--lg" aria-hidden="true">
-          {product.imageUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={product.imageUrl} alt="" />
-          ) : (
-            <span className="product-media__placeholder">Drop</span>
-          )}
-        </div>
+        <ProductGallery product={product} />
 
         <div className="product-detail__info">
           {category ? (
             <p className="product-detail__category">{category.name}</p>
           ) : null}
           <h1 id="product-title">{product.name}</h1>
-          <p className="product-detail__price">{formatPrice(product)}</p>
+          <p className="product-detail__price-row">
+            <span className="product-detail__price">{formatPrice(product)}</span>
+            {product.compareAtCents ? (
+              <span className="product-detail__compare">
+                {formatMoney(product.compareAtCents, product.currency)}
+              </span>
+            ) : null}
+            {discount != null ? (
+              <span className="product-detail__discount">%{discount}</span>
+            ) : product.badge ? (
+              <span className="product-detail__discount">{product.badge}</span>
+            ) : null}
+          </p>
           <p className="product-detail__desc">{product.description}</p>
           <p className="product-detail__sizes">
-            Bedenler: {product.sizes.join(", ")}
+            Mevcut bedenler: {product.sizes.join(", ")}
           </p>
           <AddToCartForm product={product} />
         </div>

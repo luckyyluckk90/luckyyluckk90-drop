@@ -1,6 +1,5 @@
 /**
- * Catalogue helpers. Seed data lives in `src/data/products.ts` — edit that file
- * to change categories/products without touching pages.
+ * Catalogue helpers. Seed data lives in `src/data/products.ts`.
  */
 
 import {
@@ -14,11 +13,30 @@ import {
 export type { Category, Product, ProductSize };
 export { CATEGORIES, PRODUCTS };
 
-export function formatPrice(product: Product, locale = "tr-TR"): string {
+export function formatMoney(
+  cents: number,
+  currency: Product["currency"],
+  locale = "tr-TR",
+): string {
   return new Intl.NumberFormat(locale, {
     style: "currency",
-    currency: product.currency,
-  }).format(product.priceCents / 100);
+    currency,
+    maximumFractionDigits: 0,
+  }).format(cents / 100);
+}
+
+export function formatPrice(product: Product, locale = "tr-TR"): string {
+  return formatMoney(product.priceCents, product.currency, locale);
+}
+
+export function getDiscountPercent(product: Product): number | null {
+  if (!product.compareAtCents || product.compareAtCents <= product.priceCents) {
+    return null;
+  }
+  return Math.round(
+    ((product.compareAtCents - product.priceCents) / product.compareAtCents) *
+      100,
+  );
 }
 
 export function getCategoryById(id: string): Category | undefined {
@@ -44,6 +62,12 @@ export function listAvailableProducts(categorySlug?: string | null): Product[] {
     if (category && p.categoryId !== category.id) return false;
     return true;
   });
+}
+
+export function listFeaturedProducts(limit = 8): Product[] {
+  return listAvailableProducts()
+    .filter((p) => p.featured)
+    .slice(0, limit);
 }
 
 export function listProductSlugs(): string[] {

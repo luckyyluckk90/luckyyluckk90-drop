@@ -21,7 +21,7 @@ export default async function CartPage() {
       <header className="cart__header">
         <h1 id="cart-title">Sepet</h1>
         <p className="cart__lead">
-          Basit sepet taslağı — ödeme ve kargo sonraki aşamada.
+          Ürünleri kontrol et — ödeme bir sonraki adımda.
         </p>
       </header>
 
@@ -29,7 +29,7 @@ export default async function CartPage() {
         <div className="cart__empty">
           <p>Sepetiniz boş.</p>
           <Link href="/catalogue" className="btn btn--primary">
-            Kataloğa dön
+            Alışverişe başla
           </Link>
         </div>
       ) : (
@@ -40,6 +40,20 @@ export default async function CartPage() {
                 key={`${line.productId}-${line.size}`}
                 className="cart-list__item"
               >
+                <Link
+                  href={`/catalogue/${line.product.slug}`}
+                  className="cart-list__thumb"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                >
+                  {line.product.imageUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={line.product.imageUrl} alt="" />
+                  ) : (
+                    <span className="product-media__placeholder">Drop</span>
+                  )}
+                </Link>
+
                 <div className="cart-list__main">
                   <Link href={`/catalogue/${line.product.slug}`}>
                     {line.product.name}
