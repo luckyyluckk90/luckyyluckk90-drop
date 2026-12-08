@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Manrope, Syne } from "next/font/google";
+import { SessionGuard } from "@/components/session-guard";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { isAuthenticated } from "@/lib/auth";
 import "./globals.css";
 
 const sans = Manrope({
@@ -23,15 +25,18 @@ export const metadata: Metadata = {
   description: "Drop — forma ve giyim mağazası",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const signedIn = await isAuthenticated();
+
   return (
     <html lang="tr" className={`${sans.variable} ${display.variable}`}>
       <body>
         <div className="shell">
+          <SessionGuard signedIn={signedIn} />
           <SiteHeader />
           <main className="shell__main">{children}</main>
           <SiteFooter />

@@ -16,10 +16,12 @@ type Props = {
 export function AddToCartForm({ product }: Props) {
   const [state, action, pending] = useActionState(addToCartAction, initial);
   const defaultSize: ProductSize = product.sizes[0] ?? "M";
+  const returnTo = `/catalogue/${product.slug}`;
 
   return (
     <form action={action} className="add-to-cart">
       <input type="hidden" name="productId" value={product.id} />
+      <input type="hidden" name="returnTo" value={returnTo} />
 
       <label className="add-to-cart__field">
         <span>Beden</span>

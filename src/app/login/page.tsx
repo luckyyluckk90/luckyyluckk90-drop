@@ -1,29 +1,37 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { LoginForm } from "@/components/login-form";
-import { isAuthenticated } from "@/lib/auth";
+import { AuthPanel } from "@/components/auth-panel";
+import { isAuthenticated, safeNextPath } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Log in",
+  title: "Giriş",
 };
 
-export default async function LoginPage() {
+type Props = {
+  searchParams: Promise<{ next?: string; reason?: string; tab?: string }>;
+};
+
+export default async function LoginPage({ searchParams }: Props) {
   if (await isAuthenticated()) {
     redirect("/account");
   }
 
+  const { next, reason, tab } = await searchParams;
+  const nextPath = safeNextPath(next);
+  const initialMode = tab === "register" ? "register" : "login";
+
+  const reasonText =
+    reason === "idle"
+      ? "10 dakika işlem yapılmadığı için oturumun kapandı. Tekrar giriş yap."
+      : reason === "closed"
+        ? "Sayfa veya sekme kapandığı için oturumun düştü. Tekrar giriş yap."
+        : null;
+
   return (
-    <section className="auth-panel" aria-labelledby="login-title">
-      <h1 id="login-title">Log in</h1>
-      <p className="auth-panel__lead">
-        Demo auth for the foundation. Supabase (or similar) can replace this
-        later.
-      </p>
-      <LoginForm />
-      <p className="auth-hint">
-        Use any email. Password is <code>ADMIN_PASSWORD</code> from your env
-        (default <code>changeme</code>).
-      </p>
-    </section>
+    <AuthPanel
+      initialMode={initialMode}
+      nextPath={nextPath}
+      reasonText={reasonText}
+    />
   );
 }

@@ -1,22 +1,19 @@
 import Link from "next/link";
+import { HangerGallery } from "@/components/hanger-gallery";
 import { ProductCard } from "@/components/product-card";
 import { CATEGORIES, listFeaturedProducts } from "@/lib/product";
 
 export default function HomePage() {
   const featured = listFeaturedProducts(8);
-  const heroImage = featured[0]?.imageUrl ?? "/products/jerseys/cream-front.webp";
 
   return (
     <div className="home">
-      <section className="home-hero" aria-labelledby="home-brand">
-        <div
-          className="home-hero__visual"
-          style={{ backgroundImage: `url(${heroImage})` }}
-          aria-hidden="true"
-        />
-        <div className="home-hero__veil" aria-hidden="true" />
-        <div className="home-hero__content">
-          <p className="home-hero__eyebrow">Yeni sezon</p>
+      <section className="home-hero home-hero--hang" aria-labelledby="home-brand">
+        <div className="home-hero__hang-stage">
+          <p className="home-hero__deals">🔥 Fırsat ürünleri 🔥</p>
+          <HangerGallery />
+        </div>
+        <div className="home-hero__content home-hero__content--hang">
           <h1 id="home-brand" className="home-hero__brand">
             Drop
           </h1>
@@ -27,7 +24,7 @@ export default function HomePage() {
             <Link href="/catalogue" className="btn btn--primary">
               Alışverişe başla
             </Link>
-            <Link href="/catalogue?kategori=forma" className="btn btn--ghost-light">
+            <Link href="/catalogue?kategori=forma" className="btn btn--ghost">
               Formalar
             </Link>
           </div>

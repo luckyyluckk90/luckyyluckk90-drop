@@ -1,0 +1,12 @@
+{
+  "white": {
+    "a": 0.7132,
+    "hx": 0.473,
+    "src": "/hang/white.webp"
+  },
+  "pink": {
+    "a": 0.5408,
+    "hx": 0.406,
+    "src": "/hang/pink.webp"
+  }
+}

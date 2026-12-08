@@ -36,7 +36,7 @@ export async function SiteHeader() {
           <div className="site-header__actions">
             {signedIn ? (
               <Link href="/account" className="site-header__action">
-                Hesap
+                Hesabım
               </Link>
             ) : (
               <Link href="/login" className="site-header__action">

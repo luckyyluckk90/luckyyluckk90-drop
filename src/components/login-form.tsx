@@ -1,27 +1,34 @@
 "use client";
 
 import { useActionState } from "react";
-import { loginAction, type LoginState } from "@/app/actions/auth";
+import { loginAction, type AuthFormState } from "@/app/actions/auth";
 
-const initial: LoginState = {};
+const initial: AuthFormState = {};
 
-export function LoginForm() {
+type Props = {
+  nextPath?: string;
+};
+
+export function LoginForm({ nextPath = "/account" }: Props) {
   const [state, formAction, pending] = useActionState(loginAction, initial);
 
   return (
     <form className="auth-form" action={formAction}>
+      <input type="hidden" name="next" value={nextPath} />
+
       <label className="auth-field">
-        <span>Email</span>
+        <span>E-posta</span>
         <input
           type="email"
           name="email"
           autoComplete="email"
           required
-          placeholder="you@example.com"
+          placeholder="ornek@mail.com"
         />
       </label>
+
       <label className="auth-field">
-        <span>Password</span>
+        <span>Şifre</span>
         <input
           type="password"
           name="password"
@@ -30,13 +37,15 @@ export function LoginForm() {
           placeholder="••••••••"
         />
       </label>
+
       {state.error ? (
         <p className="auth-error" role="alert">
           {state.error}
         </p>
       ) : null}
-      <button type="submit" className="auth-submit" disabled={pending}>
-        {pending ? "Signing in…" : "Sign in"}
+
+      <button type="submit" className="btn btn--primary auth-submit" disabled={pending}>
+        {pending ? "Giriş yapılıyor…" : "Giriş yap"}
       </button>
     </form>
   );

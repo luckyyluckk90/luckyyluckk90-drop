@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { isAuthenticated } from "@/lib/auth";
 import { readCart, writeCart, type CartLine } from "@/lib/cart";
 import { getProductById, type ProductSize } from "@/lib/product";
 
@@ -95,4 +96,14 @@ export async function removeCartLineAction(formData: FormData): Promise<void> {
 export async function clearCartAction(): Promise<void> {
   await writeCart([]);
   revalidatePath("/", "layout");
+}
+
+/** Checkout / confirm cart — requires account. */
+export async function confirmCartAction(): Promise<void> {
+  if (!(await isAuthenticated())) {
+    redirect("/login?next=/cart&tab=register");
+  }
+
+  // Ödeme akışı henüz yok; girişli kullanıcıya hesap özetine yönlendir.
+  redirect("/account?checkout=1");
 }

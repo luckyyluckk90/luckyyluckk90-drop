@@ -37,7 +37,6 @@ export default async function ProductDetailPage({ params }: Props) {
 
   const category = getCategoryById(product.categoryId);
   const discount = getDiscountPercent(product);
-
   return (
     <section className="product-detail" aria-labelledby="product-title">
       <p className="product-detail__crumb">
