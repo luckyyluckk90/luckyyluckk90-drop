@@ -1,6 +1,7 @@
 import { createHash, randomBytes, timingSafeEqual } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
+import { get, put } from "@vercel/blob";
 
 export type StoredUser = {
   email: string;
@@ -18,6 +19,7 @@ type UsersFile = {
 
 const DATA_DIR = path.join(process.cwd(), ".data");
 const USERS_FILE = path.join(DATA_DIR, "users.json");
+const BLOB_PATH = "drop/users.json";
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24; // 24h
 
 function normalizeEmail(email: string): string {
@@ -32,27 +34,71 @@ function newVerifyToken(): string {
   return randomBytes(32).toString("hex");
 }
 
+function useBlobStore(): boolean {
+  return Boolean(
+    process.env.BLOB_READ_WRITE_TOKEN ||
+      process.env.BLOB_STORE_ID ||
+      process.env.VERCEL,
+  );
+}
+
+function normalizeUsers(data: UsersFile): UsersFile {
+  return {
+    users: (data.users ?? []).map((u) => ({
+      ...u,
+      emailVerified: Boolean(u.emailVerified),
+      verifyToken: u.verifyToken ?? null,
+      verifyTokenExpires: u.verifyTokenExpires ?? null,
+    })),
+  };
+}
+
 async function readUsersFile(): Promise<UsersFile> {
+  if (useBlobStore()) {
+    try {
+      const result = await get(BLOB_PATH, {
+        access: "private",
+        useCache: false,
+      });
+      if (result?.statusCode === 200 && result.stream) {
+        const text = await new Response(result.stream).text();
+        const parsed = JSON.parse(text) as UsersFile;
+        if (parsed && Array.isArray(parsed.users)) {
+          return normalizeUsers(parsed);
+        }
+      }
+    } catch {
+      // First boot or empty store — start with no users.
+    }
+    return { users: [] };
+  }
+
   try {
     const raw = await fs.readFile(USERS_FILE, "utf8");
     const parsed = JSON.parse(raw) as UsersFile;
     if (!parsed || !Array.isArray(parsed.users)) return { users: [] };
-    return {
-      users: parsed.users.map((u) => ({
-        ...u,
-        emailVerified: Boolean(u.emailVerified),
-        verifyToken: u.verifyToken ?? null,
-        verifyTokenExpires: u.verifyTokenExpires ?? null,
-      })),
-    };
+    return normalizeUsers(parsed);
   } catch {
     return { users: [] };
   }
 }
 
 async function writeUsersFile(data: UsersFile): Promise<void> {
+  const payload = JSON.stringify(data, null, 2);
+
+  if (useBlobStore()) {
+    await put(BLOB_PATH, payload, {
+      access: "private",
+      contentType: "application/json",
+      allowOverwrite: true,
+      addRandomSuffix: false,
+      cacheControlMaxAge: 60,
+    });
+    return;
+  }
+
   await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(USERS_FILE, JSON.stringify(data, null, 2), "utf8");
+  await fs.writeFile(USERS_FILE, payload, "utf8");
 }
 
 export async function findUserByEmail(
