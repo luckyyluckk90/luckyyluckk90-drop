@@ -569,20 +569,21 @@ ul {
 .hang-gallery__price {
   position: relative;
   display: block;
-  min-width: 1.85rem;
+  min-width: 2.4rem;
   margin-top: -2px;
-  padding: 0.34rem 0.22rem 0.18rem;
+  padding: 0.42rem 0.34rem 0.26rem;
   border-radius: 2px 2px 3px 3px;
-  background: linear-gradient(180deg, #faf4e8 0%, #e6d9c0 100%);
-  border: 1px solid #b9a988;
-  box-shadow: 1px 2px 4px rgba(40, 45, 55, 0.2);
-  color: #141414;
-  font-size: 0.44rem;
+  background: linear-gradient(180deg, #fffaf0 0%, #f0e4cc 100%);
+  border: 1px solid #a8946e;
+  box-shadow: 1px 2px 5px rgba(40, 45, 55, 0.28);
+  color: #0d0d0d;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.01em;
-  line-height: 1.1;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
   text-align: center;
   white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
 }
 
 .hang-gallery__price::before {
@@ -590,8 +591,8 @@ ul {
   position: absolute;
   top: 3px;
   left: 50%;
-  width: 3px;
-  height: 3px;
+  width: 3.5px;
+  height: 3.5px;
   border-radius: 50%;
   background: #cfc3ab;
   border: 1px solid #9e8e70;
@@ -600,8 +601,9 @@ ul {
 }
 
 .hang-gallery__item--sel .hang-gallery__price {
-  font-size: 0.6rem;
-  padding: 0.42rem 0.32rem 0.26rem;
+  font-size: 0.9rem;
+  min-width: 3rem;
+  padding: 0.52rem 0.42rem 0.34rem;
 }
 
 .hang-gallery__item--sel .hang-gallery__price-string {
